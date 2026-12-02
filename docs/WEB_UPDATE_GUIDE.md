@@ -1,5 +1,11 @@
 # Cập nhật Dodge Line trên GitHub Pages
 
+## Nhạc nền — Web 2026.12.02.1
+
+Đã thêm nhạc nền dùng chung cho menu và năm màn, phát lặp và có nút **Music: On/Off** lưu lựa chọn. File phát nằm tại `Assets/StreamingAssets/Audio/CampaignTheme.ogg`; bản M4A gốc được giữ trong `Assets/Audio/Music`. Trên Web, click vào khung game để cho phép phát nếu trình duyệt chặn autoplay.
+
+Thay đổi này có cả C#, bridge Web và file audio, vì vậy cần **build lại Unity Web**, không chỉ thay `index.html`. Dùng **Tools > Dodge Line > Build > Web**, rồi chạy `powershell -ExecutionPolicy Bypass -File tools/Prepare-Web.ps1`. Commit source cùng toàn bộ thay đổi `web/`, sau đó push để workflow Pages triển khai. Tên commit gợi ý: **`Add streamed background music to menu and campaign`**. Không cần tạo lại scene. Build EXE riêng bằng **Tools > Dodge Line > Build > Windows (Local Testing)** nếu cần cập nhật bản local.
+
 ## Thay đổi giao diện Web — 2026-11-10
 
 - README giới thiệu game, luật chơi, điều khiển, chiến dịch và leaderboard.

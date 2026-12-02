@@ -1,8 +1,8 @@
 # GAME DESIGN DOCUMENT — DODGE LINE: MIST VALLEY
 
-**Ngày cập nhật:** 11/11/2026. **Phạm vi:** cơ chế đang được hiện thực trong repo, chiến dịch một người chơi gồm năm màn.
+**Phiên bản tài liệu:** Final. **Ngày cập nhật:** 02/12/2026. **Nội dung:** chiến dịch một người chơi gồm năm màn trên Windows và Web.
 
-Bố cục tham khảo tài liệu *Game-Design-Document-Template.pdf* do người dùng cung cấp. Các đề mục được giữ theo template và diễn giải phù hợp với game thủ thành. Thông số được đối chiếu với code, data asset và scene; hướng dẫn vận hành và báo cáo kiểm thử được dẫn riêng ở cuối tài liệu.
+Bố cục tham khảo *Game-Design-Document-Template.pdf*. Tài liệu mô tả cơ chế của phiên bản game hoàn chỉnh để phục vụ thiết kế và thuyết trình. Thông số được đối chiếu với code, data asset và scene; hướng dẫn vận hành và báo cáo kiểm thử được dẫn riêng ở cuối tài liệu.
 
 ## 1. Game Name — Tên game
 
@@ -26,19 +26,20 @@ Thủ thành chiến thuật 2D thời gian thực, chia theo wave, với camera
 
 **Một người điều khiển mỗi trận.** Người chơi đóng vai trò chỉ huy phòng thủ, không có nhân vật di chuyển trực tiếp trên bản đồ. HP của căn cứ là điều kiện sống còn của trận.
 
-Các người chơi có thể so sánh kết quả qua leaderboard online. Combat vẫn được mô phỏng độc lập trên từng máy; không có co-op hoặc đồng bộ trận đấu giữa người chơi.
+Các người chơi có thể so sánh kết quả qua leaderboard online. Mỗi máy mô phỏng trận đấu độc lập và gửi kết quả chiến thắng để xếp hạng.
 
 ## 5. Technical Specs — Thông số kỹ thuật
 
-| Đề mục trong template | Thiết kế hiện tại |
+| Đề mục | Thiết kế |
 | --- | --- |
 | Technical Form | Đồ họa 2D; sprite cho môi trường, căn cứ, quái và phòng thủ; hình đơn giản cho đạn và phản hồi chiến đấu |
-| View | Camera trực giao, nhìn từ trên xuống, không có thao tác zoom/pan của người chơi |
-| Platform | Windows PC và Web desktop; bản Web hiện dùng Chrome để chơi/trình bày |
+| View | Camera trực giao cố định, nhìn từ trên xuống và bao quát bản đồ |
+| Platform | Windows PC và Web desktop; Chrome dùng để chơi/trình bày bản Web |
 | Language | C# cho gameplay; JavaScript cho tích hợp với trình duyệt |
-| Device | Máy tính có chuột và bàn phím; chưa có điều khiển cảm ứng hoặc controller |
+| Device | Máy tính có chuột và bàn phím |
 | Engine | Unity 6000.6.7f1, URP 2D, Input System, Physics2D và IMGUI |
 | Network | Unity Gaming Services Authentication và Leaderboards qua HTTPS/JSON |
+| Audio | Nhạc nền stereo dùng chung menu và chiến dịch, phát lặp; bật/tắt và lưu lựa chọn cục bộ |
 
 ## 6. Game Play — Trải nghiệm chơi
 
@@ -52,11 +53,11 @@ Game mở ở menu chiến dịch, hiển thị năm màn cùng trạng thái m�
 
 #### 6.1.2. Game options — Lựa chọn
 
-Menu cung cấp chọn màn, hướng dẫn chơi, leaderboard và thoát game. Trong trận có tạm dừng, tiếp tục, chơi lại và quay về menu. Bản hiện tại không có lựa chọn độ khó, cấu hình âm thanh hoặc chế độ chơi khác.
+Menu cung cấp chọn màn, hướng dẫn chơi, leaderboard, bật/tắt nhạc nền và thoát game. Trong trận có tạm dừng, tiếp tục, chơi lại và quay về menu. Nhịp độ và độ khó được xác định bởi cấu hình riêng của từng màn và wave.
 
 #### 6.1.3. Story synopsis — Bối cảnh
 
-Mist Valley là một thung lũng rừng tối với các lối mòn dẫn tới tiền đồn. Người chơi phải giữ tuyến phòng thủ trước những đợt sinh vật tiến vào. Bối cảnh được thể hiện qua môi trường và các màn; chưa có hội thoại, cutscene hoặc cốt truyện phân nhánh.
+Mist Valley là một thung lũng rừng tối với các lối mòn dẫn tới tiền đồn. Người chơi giữ tuyến phòng thủ trước những đợt sinh vật tiến vào, lần lượt bảo vệ đường rừng, giao lộ chạng vạng, khu vườn cổ, mỏ đá và thánh địa dưới trăng. Bối cảnh được thể hiện qua môi trường, hình dáng công trình/quái và lời hướng dẫn chiến thuật của từng màn.
 
 #### 6.1.4. Modes — Chế độ
 
@@ -96,6 +97,8 @@ Căn cứ về 0 HP gây thất bại ngay. Một quái đang đánh căn cứ v
 
 Sau kết quả, combat dừng. Người chơi có thể chơi lại hoặc về menu; khi thắng còn có thể xem leaderboard và sang màn tiếp theo nếu chưa phải màn 5. Hoàn thành màn 5 kết thúc chiến dịch. Không lưu trạng thái của một trận đang chơi dở.
 
+Quit game ở menu kết thúc ứng dụng Windows. Trên Web, người chơi xác nhận trước khi thoát; nếu trình duyệt giữ tab mở, game dừng và cung cấp nút Play again để mở lại. Tiến trình của các màn đã hoàn thành được giữ theo quy tắc lưu cục bộ ở mục **8.2.11**.
+
 #### 6.1.11. Why is all this fun? — Giá trị trải nghiệm
 
 Số ô xây hữu hạn khiến người chơi phải chọn vị trí và loại tháp thay vì phủ kín bản đồ. Đạn có thời gian bay và Wisp có thể đổi hướng, tạo sự khác biệt giữa sát thương lý thuyết và hiệu quả thực tế. Slow giúp giữ quái trong vùng hỏa lực, Cannon xử lý cụm đông, còn việc ưu tiên quái đang đánh nhà tạo cơ hội cứu căn cứ ở thời điểm nguy hiểm. Sao và điểm cao khuyến khích chơi lại bằng chiến thuật tiết kiệm và giữ HP tốt hơn.
@@ -109,6 +112,7 @@ Số ô xây hữu hạn khiến người chơi phải chọn vị trí và lo�
 - Quái chạm căn cứ sẽ liên tục tấn công cho đến khi bị tiêu diệt.
 - Năm màn với đường thẳng, nhiều tuyến và đường gấp khúc; độ khó tăng bằng thành phần wave và HP quái.
 - Leaderboard từng màn, gửi điểm sau chiến thắng và giữ kết quả chờ gửi khi lỗi mạng.
+- Nhạc nền liên tục giữa menu và các màn; bật/tắt theo lựa chọn được lưu của người chơi.
 
 ## 8. Design Document — Thiết kế cơ chế
 
@@ -118,9 +122,9 @@ Số ô xây hữu hạn khiến người chơi phải chọn vị trí và lo�
 2. **Phản ứng của quái có thể quan sát:** cảnh báo xuất hiện trước khi Wisp lùi; né không tạo miễn sát thương và không bảo đảm thành công.
 3. **Đường đi có thể dự đoán:** quái giữ tuyến đã gán, giữ khoảng cách và chỉ đánh khi chạm căn cứ.
 4. **Phản hồi rõ ràng:** HP, energy, vùng tác dụng, preview đặt hợp lệ và trạng thái trận được thể hiện trên màn hình.
-5. **Nội dung trong phạm vi hiện tại:** một chiến dịch năm màn; chưa có boss Shadow Matriarch, co-op, âm thanh hoặc hoạt ảnh sprite đầy đủ. Không bổ sung các tính năng này chỉ để điền template.
+5. **Tiến trình có thể chơi lại:** năm màn mở khóa nối tiếp, sao phản ánh HP giữ được và điểm thưởng cho hiệu quả phòng thủ; người chơi có thể trở lại màn đã mở để cải thiện kết quả.
 
-Hình ảnh theo phong cách fantasy rừng tối, gỗ, đá, gai và ánh đèn vàng. Các phản hồi hiện có gồm dấu cảnh báo vàng, đổi màu khi lùi/nhận đòn, chớp bắn, vùng nổ và phản hồi căn cứ bị đánh. Cây, đá và phế tích trên nền hiện là trang trí, không mặc nhiên tạo vật cản gameplay.
+Hình ảnh theo phong cách fantasy rừng tối, gỗ, đá, gai và ánh đèn vàng. Phản hồi chiến đấu gồm dấu cảnh báo vàng, đổi màu khi lùi/nhận đòn, chớp bắn, vùng nổ, chuyển động ngắn của hình quái khi ra đòn và căn cứ chớp khi bị đánh. Cây, đá và phế tích trên nền là trang trí, không tạo vật cản gameplay.
 
 ### 8.2. Game Design Definitions — Định nghĩa cơ chế
 
@@ -147,14 +151,14 @@ AttackBase dừng chuyển động. Quái chờ đủ thời gian đánh lần �
 
 #### 8.2.3. Đi theo đường và giữ khoảng cách
 
-Quái di chuyển theo danh sách waypoint của tuyến được gán lúc spawn, từ trái sang căn cứ. Tại khúc cua, quái đi theo từng đoạn đường; khi lùi cũng đi ngược trên route đó, không cắt đường chéo. Không có A*, tìm đường vòng hoặc chọn lại tuyến.
+Quái di chuyển theo danh sách waypoint của tuyến được gán lúc spawn, từ trái sang căn cứ. Tại khúc cua, quái đi theo từng đoạn đường; khi lùi cũng đi ngược trên route đó, không cắt đường chéo. Tuyến di chuyển được giữ cố định trong suốt đời quái.
 
 Mỗi quái có hitbox tròn bán kính **0.25 unit**. Khoảng cách tâm tối thiểu giữa hai quái được tính bằng:
 
 ```text
 Khoảng cách tâm tối thiểu = bán kính A + bán kính B + đệm an toàn
 Đệm an toàn = 0.05 unit
-Với hitbox hiện tại: 0.25 + 0.25 + 0.05 = 0.55 unit
+Với hitbox của ba loại quái: 0.25 + 0.25 + 0.05 = 0.55 unit
 ```
 
 Trên đường chung của một tuyến, quái sau giảm tiến độ hoặc dừng khi không còn đủ khoảng cách, không đi xuyên qua quái trước. Việc di chuyển cũng xét clearance trong không gian thực khi các đoạn đường hoặc đoạn tiếp cận nằm gần nhau. Điểm spawn bị chiếm sẽ hoãn quái tiếp theo, không chèn quái vào vị trí đang có quái khác.
@@ -201,7 +205,7 @@ Tháp không ghim cố định một mục tiêu giữa các phát. Quái Alert 
 
 - Đạn Bow gây damage cho quái đầu tiên va chạm rồi biến mất; có thể trúng quái khác với mục tiêu ban đầu.
 - Đạn Cannon nổ khi chạm quái đầu tiên hoặc tới điểm ngắm đã chốt lúc bắn. Mọi hitbox quái giao với vùng nổ nhận đủ damage, mỗi quái một lần, không giảm theo khoảng cách và không giới hạn cùng tuyến.
-- Đạn hết thời gian sống hoặc bị vật cản chặn đạn hấp thụ sẽ bị hủy; trường hợp này không tự tạo vụ nổ. Các map hiện tại không có vật cản đạn gameplay ở giữa map.
+- Đạn hết thời gian sống sẽ bị hủy mà không tự tạo vụ nổ.
 - Tháp, Trap và căn cứ không hấp thụ đạn. Hiệu ứng chớp/nổ chỉ phản hồi hình ảnh, không gây thêm một lần damage.
 
 ```text
@@ -239,7 +243,7 @@ Quái thứ sáu vẫn nhận slow rồi Trap bị tiêu hao và biến mất. C
 
 Runner tạo áp lực bằng tốc độ và số lượng. Wisp có thêm khả năng cảnh báo/lùi. Iron Guard chịu đòn lâu hơn nhờ HP và giáp, nhưng tiến chậm.
 
-Trong lịch wave hiện tại, Runner có từ wave 1 màn 1, Wisp từ wave 3 màn 1 và Iron Guard từ wave 4 màn 1. Đây là thời điểm xuất hiện của quái; điều kiện mở Dust Cannon vẫn là màn 2.
+Runner xuất hiện từ wave 1 màn 1, Wisp từ wave 3 màn 1 và Iron Guard từ wave 4 màn 1. Thời điểm giới thiệu quái độc lập với điều kiện mở Dust Cannon ở màn 2.
 
 **Chỉ HP tự scale khi spawn:**
 
@@ -259,7 +263,7 @@ Hệ số của màn 1–5 lần lượt là **1.00 / 1.10 / 1.15 / 1.20 / 1.25*
 | AttackBase | Dừng và đánh căn cứ; không mở lần né mới |
 | Dead | Dừng hoạt động, trả thưởng một lần và giải phóng chỗ tại căn cứ |
 
-Runner và Iron Guard dùng phần Advance/AttackBase/Dead của cơ chế này. Không có học máy hoặc tỷ lệ né ngẫu nhiên.
+Runner và Iron Guard dùng phần Advance/AttackBase/Dead của cơ chế này. AI đưa ra quyết định theo trạng thái, phép dự đoán nguy hiểm và khoảng trống thực tế trên đường.
 
 **Nhận biết nguy hiểm bằng CPA:** mỗi 0.1 giây, Wisp đủ điều kiện xét các projectile đang hoạt động. CPA là thời điểm dự đoán hai vật thể đến gần nhau nhất, dựa trên vận tốc tương đối hiện tại.
 
@@ -341,7 +345,7 @@ Cho Wisp đi trước và chừa khoảng nghỉ trước nhóm sau giúp tạo 
 Điểm hoàn thành màn = 100 × HP căn cứ còn lại + energy còn lại + 10 × số quái đã diệt
 ```
 
-Điểm được chốt sau thưởng clear wave cuối. Thời gian combat được ghi kèm kết quả mạng, không nằm trong công thức điểm.
+HUD hiển thị điểm tạm tính theo cùng công thức trong suốt trận, thay đổi theo HP, energy và số quái đã diệt. Điểm chiến thắng được chốt sau thưởng clear wave cuối. Thời gian combat được ghi kèm kết quả mạng, không nằm trong công thức điểm.
 
 | HP khi thắng | Sao |
 | --- | ---: |
@@ -351,7 +355,7 @@ Cho Wisp đi trước và chừa khoảng nghỉ trước nhóm sau giúp tạo 
 
 Lưu cục bộ mức màn đã mở, số sao tốt nhất và điểm cao nhất của từng màn. Sao và điểm được giữ tốt nhất độc lập; kết quả kém hơn không ghi giảm chúng. Không cần đạt số sao nhất định để mở màn sau, chỉ cần thắng màn trước. Không mang energy, tháp, cấp nâng hoặc HP sang màn mới.
 
-Windows và từng trình duyệt/origin có vùng lưu riêng. Không có cloud save mở màn hoặc cơ chế tiếp tục trận đang dở; xóa dữ liệu local có thể làm mất tiến trình trên thiết bị đó.
+Windows và từng trình duyệt/origin có vùng lưu riêng cho tiến trình, danh tính ẩn danh và lựa chọn nhạc. Mỗi lần chọn màn hoặc Retry đều bắt đầu trận mới; kết quả các màn đã hoàn thành vẫn được giữ. Xóa dữ liệu local có thể làm mất tiến trình và quyền truy cập danh tính ẩn danh trên thiết bị đó.
 
 #### 8.2.12. Leaderboard — Module network
 
@@ -361,7 +365,7 @@ Sau Victory, game lưu tiến trình local và kết quả chờ gửi rồi g�
 
 Nếu lỗi mạng, kết quả vẫn nằm trong hàng đợi, tối đa một kết quả tốt nhất đang chờ cho mỗi màn. Có thể thử lại khi thắng tiếp hoặc mở bảng/bấm Refresh / send pending. Gửi lại không cộng dồn điểm; kết quả mới tốt hơn không bị xóa bởi xác nhận của lần gửi cũ. Chuyển màn và Retry không phải đợi request mạng hoàn tất.
 
-Leaderboard không đồng bộ combat, không khôi phục save tiến trình và không liên kết danh tính Windows với Web chỉ bằng tên hiển thị. Bản hiện tại dùng bộ luật bảng v2. Server chưa chạy lại trận để xác minh điểm hoặc chống sửa client; đây chưa phải hệ thống thi đấu có chống gian lận.
+Máy chơi chịu trách nhiệm mô phỏng trận và tính điểm; dịch vụ nhận điểm do client gửi, lưu kết quả tốt nhất và trả bảng xếp hạng. Các bảng dùng phiên bản luật v2. Danh tính ẩn danh gắn với dữ liệu đăng nhập trên thiết bị/trình duyệt; tên hiển thị dùng để nhận diện trên bảng, không liên kết tài khoản Windows với Web. Tiến trình mở màn và sao được quản lý cục bộ, tách biệt với điểm online.
 
 ### 8.3. Game Flowchart — Sơ đồ tương tác
 
@@ -404,7 +408,7 @@ Chơi lại tạo Preparation mới của màn hiện tại; chọn Next stage t
 
 Người chơi là chỉ huy nhìn toàn bản đồ, điều khiển gián tiếp thông qua công trình. Có thể đặt, chọn, nâng cấp và bán phòng thủ; quyết định bắt đầu wave sớm; tạm dừng, chơi lại và chọn màn đã mở. Không trực tiếp chọn mục tiêu từng phát hoặc điều khiển đường bay của đạn.
 
-Không có thuộc tính HP của avatar, túi đồ hoặc vật phẩm tiêu hao riêng. Căn cứ, energy và mạng lưới phòng thủ là các tài sản quyết định trận đấu.
+Căn cứ, energy và mạng lưới phòng thủ là các tài sản quyết định trận đấu. Các quyết định của người chơi được thực hiện qua chuột, phím tắt và nút trên giao diện.
 
 #### 8.4.2. Player Properties — Thuộc tính và phản hồi
 
@@ -416,8 +420,9 @@ Không có thuộc tính HP của avatar, túi đồ hoặc vật phẩm tiêu h
 | Cấp tháp | Trả phí nâng cấp | Nhãn cấp, thông số damage/range và dấu cấp trên tháp |
 | Lượt Trap | Quái hợp lệ kích hoạt lần đầu trên Trap đó | Số lượt còn lại khi chọn; Trap biến mất khi hết lượt |
 | Tiến độ trận | Timer, spawn và tiêu diệt quái | Wave/phase/timer/số quái còn sống trên HUD |
-| Sao, điểm tốt nhất, màn mở | Kết quả chiến thắng | Màn kết quả và thông tin trên menu chọn màn |
+| Sao, điểm tốt nhất, màn mở | Kết quả chiến thắng | Menu chọn màn hiển thị số sao tốt nhất, điểm cao nhất và trạng thái khóa/mở |
 | Danh tính/điểm online | Đăng nhập ẩn danh, tên hiển thị và kết quả gửi | Top 10, hạng cá nhân, thông báo gửi/thử lại trên bảng online |
+| Lựa chọn nhạc | Bật/tắt bằng nút Music | Nhãn Music: On/Off trên menu và HUD; lựa chọn giữ qua lần mở game sau |
 
 #### 8.4.3. Player Rewards — Phần thưởng
 
@@ -430,20 +435,23 @@ Không có thuộc tính HP của avatar, túi đồ hoặc vật phẩm tiêu h
 | Sao và điểm tốt nhất | Hoàn thành màn | Ghi nhận hiệu quả giữ HP và quản lý tài nguyên |
 | Mở màn tiếp theo | Thắng màn trước | Tiếp cận bố cục và thử thách mới |
 
-Không có power-up nhặt trên map, hồi máu căn cứ hoặc loot ngẫu nhiên. Nâng cấp tháp là giao dịch do người chơi trả tiền, không phải phần thưởng tự động theo màn.
+Phần thưởng tập trung vào energy trong trận và kết quả chiến dịch. Nâng cấp tháp là giao dịch do người chơi trả tiền, không phải phần thưởng tự động theo màn.
 
 ### 8.5. User Interface (UI) — Giao diện và điều khiển
 
 #### 8.5.1. Bố cục và thông tin
 
-Menu chính hiển thị năm màn, khóa/mở, sao/điểm tốt nhất, hướng dẫn, leaderboard và thoát. HUD trận được tổ chức theo khung 1280 × 720 rồi scale theo cửa sổ:
+Menu chính hiển thị năm màn, khóa/mở, sao/điểm tốt nhất, hướng dẫn, leaderboard, bật/tắt nhạc và thoát. HUD trận được tổ chức theo khung 1280 × 720 rồi scale theo cửa sổ:
 
-- **Thanh trên:** tên màn, HP căn cứ, energy, wave, phase, số quái, điểm, mô tả wave và nút xây/Start/Pause.
+- **Thanh trên:** tên màn, HP căn cứ, energy, wave, phase, số quái, điểm tạm tính, mô tả wave và nút xây/Start/Pause/Music.
 - **Vùng giữa:** bản đồ, tuyến đường, vòng ô xây, công trình, quái, đạn, HP quái và dấu cảnh báo.
 - **Thanh dưới:** lựa chọn hiện tại, phản hồi giao dịch, thông số phòng thủ và nút Upgrade/Sell.
-- **Overlay:** pause, Victory/Defeat và lựa chọn tiếp tục phiên chơi.
+- **Overlay pause:** tạm dừng trận, lời hướng dẫn chiến thuật, Resume, Retry và Campaign menu.
+- **Overlay kết quả:** HP còn lại và điểm trận, Retry và Campaign menu; khi thắng có Online leaderboard và Next stage nếu còn màn kế tiếp. Thắng màn 5 hiển thị thông báo bảo vệ thành công Mist Valley.
 
 Preview đặt hợp lệ màu xanh, không hợp lệ màu đỏ và có lý do từ chối. Chọn tháp hiện vòng range; chọn Trap hiện vùng tác dụng. Lệnh đặt công trình dùng vùng map giữa hai thanh HUD. Khi mở leaderboard, thao tác với map bị khóa để người chơi tương tác với bảng.
+
+Nút **Music: On/Off** trên menu và HUD điều khiển cùng một bộ phát nhạc. Quy tắc phát và lưu lựa chọn nằm ở mục **8.6**.
 
 #### 8.5.2. Bảng điều khiển
 
@@ -461,8 +469,24 @@ Preview đặt hợp lệ màu xanh, không hợp lệ màu đỏ và có lý do
 | `P` | Pause/resume trận chưa kết thúc |
 | `Esc` | Hủy chế độ đặt; nếu không đang đặt thì pause/resume |
 | `R` | Chơi lại màn hiện tại |
+| Nút Music: On/Off | Bật/tắt nhạc nền và lưu lựa chọn |
 
-Các nút tương ứng trên HUD cung cấp cùng hành động. Khi pause không được đặt, nâng hoặc bán; khi kết thúc chỉ còn các lựa chọn kết quả. Không có điều khiển di chuyển nhân vật, xoay camera hoặc ngắm bắn thủ công.
+Các nút tương ứng trên HUD cung cấp cùng hành động. Khi pause không được đặt, nâng hoặc bán; khi kết thúc, giao dịch và combat dừng. Nút nhạc vẫn sử dụng được khi pause hoặc xem kết quả. Trên Web có nút Fullscreen của trang để mở rộng khung game.
+
+### 8.6. Audio — Nhạc nền
+
+Một bài nhạc stereo được dùng chung cho menu và toàn bộ chiến dịch, với âm lượng mặc định **35%**. Nhạc phát độc lập với tốc độ mô phỏng trận đấu và tự lặp từ đầu khi hết bài.
+
+| Ngữ cảnh | Quy tắc phát |
+| --- | --- |
+| Mở menu | Bắt đầu phát theo lựa chọn bật/tắt đã lưu |
+| Vào màn, sang màn tiếp, Retry hoặc trở về menu | Giữ bộ phát và vị trí của bài đang phát, tránh phát chồng hoặc khởi động lại bài |
+| Preparation, Combat, pause, kết quả và leaderboard | Tiếp tục bài đang phát ở tốc độ bình thường |
+| Music: Off | Tắt tiếng, vẫn giữ tiến trình phát |
+| Music: On | Bật tiếng tại vị trí đang phát |
+| Thoát game | Dừng và giải phóng bộ phát |
+
+Lựa chọn bật/tắt được lưu trên thiết bị/trình duyệt và áp dụng khi mở game lần sau. Trên Web, nếu autoplay bị hạn chế, lần click hoặc nhấn phím trong khung game cho phép bắt đầu phát. Cơ chế nhạc không tiêu energy, thay đổi wave hoặc tác động tới AI.
 
 ## Tài liệu tham chiếu và nguồn đối chiếu
 
@@ -474,10 +498,12 @@ Các nút tương ứng trên HUD cung cấp cùng hành động. Khi pause khô
 | Enemy và AI | `EnemyController.cs`, `EnemyData.cs`, `ThreatPrediction.cs`, `WaveSpawner.cs` |
 | Giá trị và nội dung thực tế của năm màn | `Assets/Data/Enemies/`, `Assets/Data/Weapons/`, `Assets/Data/Levels/`, `Assets/Scenes/Levels/` |
 | UI và network | `CampaignMenu.cs`, `CampaignHUD.cs`, `Assets/Scripts/DodgeLine/Network/` |
+| Nhạc nền | `BackgroundMusic.cs`, `Assets/StreamingAssets/Audio/CampaignTheme.ogg`, `Assets/WebGLTemplates/DodgeLine/music.js` |
 
-Các script gameplay trong bảng nằm dưới `Assets/Scripts/DodgeLine/`. Mô tả cơ chế không thay thế bằng chứng chạy thử hoặc kết luận cân bằng cuối cùng.
+Các script gameplay trong bảng nằm dưới `Assets/Scripts/DodgeLine/`. Hướng dẫn vận hành, nguồn tài nguyên và bằng chứng kiểm thử được lưu riêng trong các tài liệu sau:
 
 - [Hướng dẫn chơi, mở và chỉnh project](SOLO_GAME_GUIDE.md).
 - [Cấu hình leaderboard và triển khai](NETWORK_AND_DEPLOYMENT.md).
 - [Nguồn đồ họa](ART_PROVENANCE.md).
-- [Báo cáo kiểm thử và các giới hạn đã ghi nhận](../TEST_REPORT.md).
+- [Nguồn và cấu hình nhạc](../Assets/Audio/README.md).
+- [Báo cáo kiểm thử](../TEST_REPORT.md).

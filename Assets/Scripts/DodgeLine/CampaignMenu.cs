@@ -37,6 +37,9 @@ namespace DodgeLine
             GUI.Box(new Rect(55, 30, 1170, 655), GUIContent.none);
             GUI.Label(new Rect(85, 48, 1000, 54), "DODGE LINE  /  MIST VALLEY", title);
             GUI.Label(new Rect(88, 105, 1090, 34), "Solo campaign  |  Protect the outpost. Read the warning. Hold the final line.", text);
+            var music = BackgroundMusic.Instance;
+            if (music != null && GUI.Button(new Rect(1005, 62, 185, 32), music.Muted ? "Music: Off" : "Music: On"))
+                music.SetMuted(!music.Muted);
             if (help)
             {
                 GUI.Label(new Rect(95, 175, 1060, 360),

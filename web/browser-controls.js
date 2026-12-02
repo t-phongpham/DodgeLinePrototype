@@ -9,7 +9,7 @@
   };
 
   const game = document.getElementById('game');
-  window.dodgeLineBrowserControlsVersion = '2026.11.11.1';
+  window.dodgeLineBrowserControlsVersion = '2026.12.02.1';
   const debugInput = new URLSearchParams(window.location.search).get('inputDebug') === '1';
   const inputEvents = [];
   let diagnostics;
@@ -81,6 +81,7 @@
   document.getElementById('quit-confirm').addEventListener('click', () => {
     if (window.dodgeLineQuitState !== 'confirming') return;
     window.dodgeLineQuitState = 'closing';
+    window.dodgeLineStopMusic?.();
     dialog.close();
     // Must run directly from the Yes button's user gesture. Browsers can refuse it.
     window.close();

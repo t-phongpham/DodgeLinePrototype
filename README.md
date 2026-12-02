@@ -66,6 +66,12 @@ Tiến trình mở màn, sao và điểm local được lưu trên thiết bị/
 
 Nếu bảng online báo chưa cấu hình, chủ project cần tạo các bảng **v2** theo [hướng dẫn network](docs/NETWORK_AND_DEPLOYMENT.md). Game vẫn chơi được khi dịch vụ bảng điểm không khả dụng, sau khi tải game thành công.
 
+## Nhạc nền
+
+Nhạc nền phát ở menu và trong cả năm màn, giữ liên tục khi chuyển màn hoặc retry và tự lặp khi hết bài. Bấm **Music: On/Off** ở menu hoặc góc trên bên phải HUD để bật/tắt; lựa chọn được lưu trên thiết bị. Nhạc vẫn phát khi pause trận. Trên Web, click vào khung game nếu trình duyệt đang chặn tự phát âm thanh.
+
+File phát: `Assets/StreamingAssets/Audio/CampaignTheme.ogg`, chuyển từ M4A người dùng cung cấp. Xem [cấu hình và nguồn nhạc](Assets/Audio/README.md).
+
 ## Thoát game
 
 Trên Web, **Quit game** mở hộp thoại xác nhận. Chọn **No, keep playing** để quay lại; chọn **Yes, quit** để yêu cầu đóng tab. Nếu trình duyệt chặn đóng tab, Unity dừng và trang hiện **Game closed**, kèm nút **Play again**. Bạn có thể đóng tab thủ công. Trận đang chơi không được lưu giữa chừng.
@@ -83,7 +89,7 @@ Chi tiết: [commit và cập nhật Web](docs/WEB_UPDATE_GUIDE.md), [triển kh
 
 ## Phạm vi và đồ họa
 
-Bản hiện tại có chiến dịch một người chơi gồm 5 màn, AI theo trạng thái/CPA, projectile Physics2D và leaderboard online. Chưa có co-op, boss Shadow Matriarch, âm thanh hoặc hoạt ảnh nhân vật đầy đủ.
+Bản hiện tại có chiến dịch một người chơi gồm 5 màn, AI theo trạng thái/CPA, projectile Physics2D, nhạc nền và leaderboard online. Chưa có co-op, boss Shadow Matriarch, hiệu ứng âm thanh hoặc hoạt ảnh nhân vật đầy đủ.
 
 Một phần hình ảnh là tài nguyên người dùng cung cấp và ảnh hỗ trợ bởi AI. Thông tin nguồn nằm trong [ART_PROVENANCE.md](docs/ART_PROVENANCE.md); README này không xác nhận quyền phân phối lại những ảnh gốc chưa rõ giấy phép.
 

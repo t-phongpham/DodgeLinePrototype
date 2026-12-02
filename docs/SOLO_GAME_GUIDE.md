@@ -4,7 +4,7 @@
 
 **Trap đã được nới luật đặt theo yêu cầu ngày 2026-11-09:** xem [TRAP_RULES.md](TRAP_RULES.md) để thử đặt dưới enemy và gần căn cứ. Không cần tạo lại scene.
 
-Ngày 2026-11-09 — Unity **6000.6.7f1**. Điểm vào game là **MainMenu**. Chiến dịch có năm màn, mở khóa nối tiếp, sao/điểm lưu cục bộ, xây/nâng/bán, pause, thắng/thua và retry. Module network là leaderboard online; hướng dẫn Dashboard, EXE local, Web và GitHub ở [NETWORK_AND_DEPLOYMENT.md](NETWORK_AND_DEPLOYMENT.md). Boss và âm thanh nằm ngoài phạm vi. Chất lượng phát hành cuối cần người thật chơi thử.
+Ngày 2026-11-09 — Unity **6000.6.7f1**. Điểm vào game là **MainMenu**. Chiến dịch có năm màn, mở khóa nối tiếp, sao/điểm lưu cục bộ, xây/nâng/bán, pause, thắng/thua và retry. Module network là leaderboard online; hướng dẫn Dashboard, EXE local, Web và GitHub ở [NETWORK_AND_DEPLOYMENT.md](NETWORK_AND_DEPLOYMENT.md). Đã bổ sung nhạc nền ngày 2026-12-02; boss và hiệu ứng âm thanh còn ngoài phạm vi. Chất lượng phát hành cuối cần người thật chơi thử.
 
 ## Chạy ngay trong Unity
 
@@ -25,6 +25,8 @@ Khi trong Editor, **Quit game** không đóng Play Mode thay cho nút Play của
 Nếu scene chưa có: **Tools > Dodge Line > Create Game Scenes**. Lệnh tạo phần còn thiếu và đăng ký sáu scene vào build; giữ các scene/data campaign đã tồn tại. Nó không phải nút áp lại mặc định vào màn bạn vừa chỉnh. Repo hiện chỉ giữ pipeline campaign; các scene demo/beta cũ đã được loại.
 
 ## Chơi không cần Unity
+
+Nhạc nền được tạo tự động khi Play, không cần sửa scene. Nút **Music: On/Off** xuất hiện ở menu và HUD, lưu lựa chọn bật/tắt; nhạc tiếp tục khi pause, retry và chuyển màn. File gốc M4A được giữ trong `Assets/Audio/Music`; file Ogg phát thực tế ở `Assets/StreamingAssets/Audio/CampaignTheme.ogg`. Xem [hướng dẫn nhạc](../Assets/Audio/README.md). Trên Web, click vào canvas lần đầu để cho phép phát nhạc nếu autoplay bị chặn. Các bản EXE/Web cũ cần được build lại để có nhạc.
 
 Mở **Builds > Windows > DodgeLine.exe**. Chương trình vào menu và cho chơi cả chiến dịch. Từ Unity, tạo lại bản này bằng **Tools > Dodge Line > Build > Windows (Local Testing)**.
 

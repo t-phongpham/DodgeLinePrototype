@@ -33,6 +33,9 @@ namespace DodgeLine
             GUI.enabled = !Game.IsTerminal;
             if (GUI.Button(new Rect(1030, 24, 215, 38), Game.IsPaused ? "Resume (P)" : "Pause (P)", button)) Game.SetPaused(!Game.IsPaused);
             GUI.enabled = true;
+            var music = BackgroundMusic.Instance;
+            if (music != null && GUI.Button(new Rect(1030, 70, 215, 32), music.Muted ? "Music: Off" : "Music: On", button))
+                music.SetMuted(!music.Muted);
             GUI.Box(new Rect(8, 636, 1264, 76), GUIContent.none);
             var tower = Game.Placement.SelectedTower;
             var trap = Game.Placement.SelectedTrap;
